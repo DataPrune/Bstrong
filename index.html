@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizStrong - Building Your Business. Strengthening Your Future.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2D3748;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1A2F4F;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-3d {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00A896 0%, #F4B942 100%);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .logo-3d::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            background: #1A2F4F;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00A896;
+        }
+
+        .cta-button {
+            background: #FF6B35;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #e85a28;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1A2F4F 0%, #2D3748 100%);
+            padding: 150px 5% 100px;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(0, 168, 150, 0.1);
+            border-radius: 50%;
+            top: -250px;
+            right: -250px;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h2 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text .tagline {
+            font-size: 1.5rem;
+            color: #F4B942;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #E8EEF2;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #00A896;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #008f7f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 168, 150, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1A2F4F;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 400px;
+        }
+
+        .cube-3d {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            animation: rotate3d 10s infinite linear;
+            transform-style: preserve-3d;
+        }
+
+        .cube-3d.cube-1 {
+            top: 20%;
+            left: 10%;
+        }
+
+        .cube-3d.cube-2 {
+            top: 50%;
+            right: 10%;
+            animation-delay: -3s;
+        }
+
+        .cube-3d.cube-3 {
+            bottom: 10%;
+            left: 40%;
+            animation-delay: -6s;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(0, 168, 150, 0.3);
+            border: 2px solid #00A896;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .cube-face.front { transform: translateZ(75px); }
+        .cube-face.back { transform: translateZ(-75px) rotateY(180deg); }
+        .cube-face.right { transform: rotateY(90deg) translateZ(75px); }
+        .cube-face.left { transform: rotateY(-90deg) translateZ(75px); }
+        .cube-face.top { transform: rotateX(90deg) translateZ(75px); }
+        .cube-face.bottom { transform: rotateX(-90deg) translateZ(75px); }
+
+        /* Services Section */
+        .services {
+            padding: 100px 5%;
+            background: white;
+        }
+
+        .section-header {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #1A2F4F;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #2D3748;
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid #00A896;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #00A896, #F4B942);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: #1A2F4F;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #2D3748;
+            line-height: 1.8;
+        }
+
+        /* Values Section */
+        .values {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #E8EEF2 0%, white 100%);
+        }
+
+        .values-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h3 {
+            font-size: 1.3rem;
+            color: #1A2F4F;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-card p {
+            color: #2D3748;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #1A2F4F 0%, #00A896 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #1A2F4F;
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #00A896;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-visual {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-3d"></div>
+                <h1>BizStrong</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#values">Values</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>Building Your Business. Strengthening Your Future.</h2>
+                <p class="tagline">Your Strategic Partner in Business Growth</p>
+                <p>Transform your vision into compelling, investor-ready documents that unlock funding opportunities and accelerate sustainable growth.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">Start Your Journey</a>
+                    <a href="#services" class="btn-secondary">Explore Services</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="cube-3d cube-1">
+                    <div class="cube-face front">📊</div>
+                    <div class="cube-face back">💼</div>
+                    <div class="cube-face right">📈</div>
+                    <div class="cube-face left">🎯</div>
+                    <div class="cube-face top">💡</div>
+                    <div class="cube-face bottom">🚀</div>
+                </div>
+                <div class="cube-3d cube-2">
+                    <div class="cube-face front">📋</div>
+                    <div class="cube-face back">✅</div>
+                    <div class="cube-face right">💰</div>
+                    <div class="cube-face left">🏆</div>
+                    <div class="cube-face top">⭐</div>
+                    <div class="cube-face bottom">📝</div>
+                </div>
+                <div class="cube-3d cube-3">
+                    <div class="cube-face front">🎓</div>
+                    <div class="cube-face back">🤝</div>
+                    <div class="cube-face right">🔍</div>
+                    <div class="cube-face left">💪</div>
+                    <div class="cube-face top">🌟</div>
+                    <div class="cube-face bottom">📌</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-header">
+            <h2>Strategic Documentation Services</h2>
+            <p>Professional-grade business documentation that opens doors to funding and growth</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Business Plans</h3>
+                <p>Comprehensive, investor-ready business plans that showcase your vision, market analysis, financial projections, and growth strategy with clarity and professionalism.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💰</div>
+                <h3>Funding Proposals</h3>
+                <p>Compelling funding proposals tailored to investors, banks, and venture capital firms. We highlight your unique value proposition and ROI potential.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📝</div>
+                <h3>Grant Applications</h3>
+                <p>Expert grant writing for non-profits and social enterprises. We articulate your impact, sustainability, and alignment with funding priorities.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>Strategic Documents</h3>
+                <p>Executive summaries, pitch decks, market analysis reports, and strategic roadmaps that position your business for success.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h3>Financial Modeling</h3>
+                <p>Detailed financial projections, cash flow analysis, and scenario planning that demonstrate business viability and growth potential.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🤝</div>
+                <h3>Pitch Coaching</h3>
+                <p>Post-document support including investor pitch preparation, Q&A coaching, and presentation refinement to maximize your funding success.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section id="values" class="values">
+        <div class="section-header">
+            <h2>Our Core Values</h2>
+            <p>The principles that guide everything we do</p>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">🔍</div>
+                <h3>Clarity</h3>
+                <p>We cut through complexity to deliver clear, actionable documentation</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">⭐</div>
+                <h3>Excellence</h3>
+                <p>Highest standards in every document we craft</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🤝</div>
+                <h3>Partnership</h3>
+                <p>We invest in your success throughout the journey</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">✅</div>
+                <h3>Integrity</h3>
+                <p>Trust through honest assessments and ethical practices</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">💡</div>
+                <h3>Innovation</h3>
+                <p>Staying ahead of trends to give you a competitive edge</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Transform Your Business Vision?</h2>
+        <p>Let's create the strategic documents that will unlock your next funding opportunity</p>
+        <a href="#contact" class="btn-primary" style="background: #F4B942; color: #1A2F4F;">Schedule a Consultation</a>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="logo" style="justify-content: center; margin-bottom: 2rem;">
+                <div class="logo-3d"></div>
+                <h1>BizStrong</h1>
+            </div>
+            <div class="footer-links">
+                <a href="#services">Services</a>
+                <a href="#values">Values</a>
+                <a href="#about">About</a>
+                <a href="mailto:hello@bizstrong.com">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.8;">© 2025 BizStrong. Building Your Business. Strengthening Your Future.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.6;">Your Strategic Partner in Business Growth</p>
+        </div>
+    </footer>
+</body>
+</html>
